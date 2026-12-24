@@ -1,0 +1,24 @@
+{
+  "id": "schulte-arbitrary-function-convolution",
+  "revision": 3,
+  "problem_ids": [
+    "oeis-a350900-schulte-arbitrary-function-convolution",
+    "oeis-a350900-schulte-gcd-quotient-row-sum-convolution"
+  ],
+  "topic": "Schulte's arbitrary-function gcd-quotient convolution",
+  "title": "Classifying mixed moments of gcd quotients: Schulte's conjecture and the identity of Haukkanen and Wang",
+  "creators": [
+    {
+      "name": "Haobo Ma",
+      "affiliation": "ChronoAI Pte Ltd, Singapore"
+    },
+    {
+      "name": "Wenlin Zhang",
+      "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"
+    }
+  ],
+  "abstract": "We give a counting proof of Werner Schulte's two conjectures on gcd quotients (OEIS A350900, revision 2, 21 January 2022, COMMENTS and FORMULA), both consequences of Haukkanen and Wang's identity (1996, p. 335, equation (3.2)). The count gives the joint distribution of successive gcd quotients. Two mixed moments agree for every modulus exactly when their exponents, shifted by the numbers of remaining steps, form the same multiset. This criterion explains a family of identities recorded by Manyama. We prove the converse to Schulte's multiplicativity assertion and prove Eldar's two-term asymptotic (A373059) with remainder O(x^(5/2)).",
+  "summary": "Both of Werner Schulte's conjectures follow from Haukkanen and Wang (1996), equation (3.2). Counting successive gcd quotients classifies all equalities of mixed moments at fixed length and gives a converse to multiplicativity. We prove Eldar's two-term asymptotic for A373059 with an O(x^(5/2)) remainder.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/ee91729ca3001820436ed688351d62f7e219db99/D5/S3/ArithSums/SchulteArbitraryGcdQuotientConvolution.lean"
+}

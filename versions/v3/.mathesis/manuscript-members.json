@@ -1,0 +1,41 @@
+{
+  "archive_bytes": 15098,
+  "archive_sha256": "89f78c3be64e7ea219ee2722e7ad912ebd8a845fc9c2fd7868b9f631f704f44f",
+  "format": "zip",
+  "gap": null,
+  "members": {
+    "versions/v3/manuscript/schulte-arbitrary-function-convolution/README.md": {
+      "archive_path": "schulte-arbitrary-function-convolution/README.md",
+      "bytes": 3490,
+      "sha256": "bdf471fd45ff4bc4ca37e3bbaf28e9c07ab547858af1e9695b5a9c32b52d9d17"
+    },
+    "versions/v3/manuscript/schulte-arbitrary-function-convolution/SHA256SUMS": {
+      "archive_path": "schulte-arbitrary-function-convolution/SHA256SUMS",
+      "bytes": 391,
+      "sha256": "f95bd18834c49e59c1f5f2448a68c0c20075c0612f2389266615917ab7243972"
+    },
+    "versions/v3/manuscript/schulte-arbitrary-function-convolution/metadata.json": {
+      "archive_path": "schulte-arbitrary-function-convolution/metadata.json",
+      "bytes": 1820,
+      "sha256": "70714085e93e626ab54bb48cf2ab6f86e818d02983bb0915eb5dea15e98cff12"
+    },
+    "versions/v3/manuscript/schulte-arbitrary-function-convolution/note.tex": {
+      "archive_path": "schulte-arbitrary-function-convolution/note.tex",
+      "bytes": 20364,
+      "sha256": "05f4b0552c4db06a18224e16e1a256aa1583e6b98ef6cb109d5bdfd3b13f38ee"
+    },
+    "versions/v3/manuscript/schulte-arbitrary-function-convolution/verification.json": {
+      "archive_path": "schulte-arbitrary-function-convolution/verification.json",
+      "bytes": 820,
+      "sha256": "676b58d169e8115e4eb4930114d3dcea00aa16f58e81cee770b381f8d63c2e72"
+    },
+    "versions/v3/manuscript/schulte-arbitrary-function-convolution/verify.py": {
+      "archive_path": "schulte-arbitrary-function-convolution/verify.py",
+      "bytes": 8779,
+      "sha256": "777c54e03a5e83cf3792e3fda27ae5b85d1141a8a1f34d811800f25c23ef3c12"
+    }
+  },
+  "schema": "mathesis.manuscript-members.v1",
+  "state": "available",
+  "version": 3
+}

@@ -1,0 +1,189 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:schulte-arbitrary-function-convolution:3:s1",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "ee91729ca3001820436ed688351d62f7e219db99",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/ee91729ca3001820436ed688351d62f7e219db99/D5/S3/ArithSums/SchulteArbitraryGcdQuotientConvolution.lean"
+      },
+      "lineage": "collected:schulte-arbitrary-function-convolution:s1",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "schulte-arbitrary-function-convolution",
+      "scope": "in_scope",
+      "statement": "Let $n,r\\ge1$ be integers. For $\\mathbf x\\in\\{1,\\ldots,n\\}^r$ set\n$g_0=n$, $g_j=\\gcd(g_{j-1},x_j)$ and $q_j=g_{j-1}/g_j$ for $1\\le j\\le r$.\nFor positive integers $d_1,\\ldots,d_r$ the number of such tuples with\n$q_j=d_j$ for every $j$ is zero unless $\\prod_j d_j\\mid n$, in which case it is\n\\begin{equation}\n \\prod_{j=1}^r d_j^{r-j}\\varphi(d_j).\n\\end{equation}\nFor nonnegative integer exponents $\\mathbf a=(a_1,\\ldots,a_r)$ set\n$w_j=a_j+r-j$. With $\\mathbf1(d)=1$, $I_b(d)=d^b$ and\n$B_b(d)=d^b\\varphi(d)$, the mixed moment satisfies\n\\[\n M_{\\mathbf a}(n):=\\sum_{\\mathbf x}\\prod_{j=1}^r q_j^{a_j}\n =(\\mathbf1*B_{w_1}*\\cdots*B_{w_r})(n).\n\\]\nFor a second such vector $\\mathbf c$ set $v_j=c_j+r-j$.\nThen $M_{\\mathbf a}(n)=M_{\\mathbf c}(n)$ for every $n\\ge1$\nif and only if the multisets $\\{w_1,\\ldots,w_r\\}$ and\n$\\{v_1,\\ldots,v_r\\}$ coincide.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Classifying mixed moments of gcd quotients: Schulte's conjecture and the identity of Haukkanen and Wang",
+      "toolchain": null,
+      "version": 3,
+      "work": "schulte-arbitrary-function-convolution"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s2",
+      "contributor": null,
+      "identity": "collected:schulte-arbitrary-function-convolution:3:s2",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "ee91729ca3001820436ed688351d62f7e219db99",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/ee91729ca3001820436ed688351d62f7e219db99/D5/S3/ArithSums/SchulteArbitraryGcdQuotientConvolution.lean"
+      },
+      "lineage": "collected:schulte-arbitrary-function-convolution:s2",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "schulte-arbitrary-function-convolution",
+      "scope": "in_scope",
+      "statement": "For $n\\ge1$ and $1\\le i,k\\le n$ put $Q_n(i,k)=\\gcd(i,n)/\\gcd(i,k,n)$.\nLet $H(m)=\\sum_{e\\mid m}e\\varphi(e)$.\nFor each positive integer $d$, the number of pairs with $Q_n(i,k)=d$\nis $\\varphi(d)H(n/d)$ for $d\\mid n$ and zero otherwise.\nFor any complex function $f$ on the positive integers put\n$A_f(n)=\\sum_{i,k=1}^n f(Q_n(i,k))$. With $f\\varphi$ denoting\npointwise multiplication,\n\\begin{equation}\n A_f=(f\\varphi)*H,\\qquad A_f\\text{ is multiplicative }\\iff f\\text{ is multiplicative}.\n\\end{equation}",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Classifying mixed moments of gcd quotients: Schulte's conjecture and the identity of Haukkanen and Wang",
+      "toolchain": null,
+      "version": 3,
+      "work": "schulte-arbitrary-function-convolution"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s3",
+      "contributor": null,
+      "identity": "collected:schulte-arbitrary-function-convolution:3:s3",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "ee91729ca3001820436ed688351d62f7e219db99",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/ee91729ca3001820436ed688351d62f7e219db99/D5/S3/ArithSums/SchulteArbitraryGcdQuotientConvolution.lean"
+      },
+      "lineage": "collected:schulte-arbitrary-function-convolution:s3",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "schulte-arbitrary-function-convolution",
+      "scope": "in_scope",
+      "statement": "For $n\\ge1$ let $B(n)=n\\varphi(n)$ and $H(n)=\\sum_{d\\mid n}B(d)$.\nDefine Schulte's triangle and its row sums by\n\\[\n T(n,k)=\\sum_{i=1}^{n}\\frac{\\gcd(i,n)}{\\gcd(\\gcd(i,k),n)}\n \\quad(1\\leq k\\leq n),\\qquad R(n)=\\sum_{k=1}^{n}T(n,k).\n\\]\nThen, with $\\mathbf1(n)=1$,\n\\begin{equation}\n R(n)=(B*H)(n)=(B*B*\\mathbf1)(n).\n\\end{equation}\nIn particular $R$ is multiplicative. Also, for $1\\leq k\\leq n$,\n\\begin{equation}\n T(n,k)=\\sum_{g\\mid n}\\varphi(n/g)\\frac{g}{\\gcd(g,k)}.\n\\end{equation}\nConsequently $T(n,n)=n$, $T(n,1)=\\sum_{g\\mid n}g\\varphi(n/g)$,\nand $T(n,k)=T(n,n-k)$ for $1\\leq k<n$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Classifying mixed moments of gcd quotients: Schulte's conjecture and the identity of Haukkanen and Wang",
+      "toolchain": null,
+      "version": 3,
+      "work": "schulte-arbitrary-function-convolution"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s4",
+      "contributor": null,
+      "identity": "collected:schulte-arbitrary-function-convolution:3:s4",
+      "kind": "paper",
+      "label": "Proposition",
+      "lean_source": {
+        "revision": "ee91729ca3001820436ed688351d62f7e219db99",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/ee91729ca3001820436ed688351d62f7e219db99/D5/S3/ArithSums/SchulteArbitraryGcdQuotientConvolution.lean"
+      },
+      "lineage": "collected:schulte-arbitrary-function-convolution:s4",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "schulte-arbitrary-function-convolution",
+      "scope": "in_scope",
+      "statement": "Let $R(n)=\\sum_{i,k=1}^n\\gcd(i,n)/\\gcd(i,k,n)$ for $n\\ge1$. Put\n$L(s)=\\zeta(s)/\\zeta(s-1)^2$ for $\\Re s>2$, and let $\\gamma$ be Euler's constant.\nAs $x\\to\\infty$,\n\\begin{equation}\n \\sum_{n\\le x}R(n)=\\frac{x^3}{3}\n \\left[L(3)(\\log x+2\\gamma-1/3)+L'(3)\\right]+O(x^{5/2}).\n\\end{equation}",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Classifying mixed moments of gcd quotients: Schulte's conjecture and the identity of Haukkanen and Wang",
+      "toolchain": null,
+      "version": 3,
+      "work": "schulte-arbitrary-function-convolution"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s5",
+      "contributor": null,
+      "identity": "collected:schulte-arbitrary-function-convolution:3:s5",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "ee91729ca3001820436ed688351d62f7e219db99",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/ee91729ca3001820436ed688351d62f7e219db99/D5/S3/ArithSums/SchulteArbitraryGcdQuotientConvolution.lean"
+      },
+      "lineage": "collected:schulte-arbitrary-function-convolution:s5",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "schulte-arbitrary-function-convolution",
+      "scope": "in_scope",
+      "statement": "Let $n,r\\ge1$ be integers and sum over $\\mathbf x\\in\\{1,\\ldots,n\\}^r$.\nPut $g_0=n$, $g_j=\\gcd(g_{j-1},x_j)$ for $1\\le j\\le r$,\n$J_r(d)=d^r\\prod_{p\\mid d,\\ p\\ {\\rm prime}}(1-p^{-r})$,\n$I_b(d)=d^b$ and $\\sigma_s(d)=\\sum_{e\\mid d}e^s$.\nWrite $\\mu$ for the M\\\"obius function.\nFor integers $1\\le b\\le r$ define $S_{r,b}(n)=\\sum_{\\mathbf x}(n/g_r)^b$. Then\n\\begin{equation}\n S_{r,b}(n)=\\sum_{\\mathbf x}(g_{r-b}/g_r)^r\n =\\sum_{d\\mid n}d^bJ_r(d)=((I_b\\mu)*\\sigma_{r+b})(n).\n\\end{equation}",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Classifying mixed moments of gcd quotients: Schulte's conjecture and the identity of Haukkanen and Wang",
+      "toolchain": null,
+      "version": 3,
+      "work": "schulte-arbitrary-function-convolution"
+    }
+  ]
+}

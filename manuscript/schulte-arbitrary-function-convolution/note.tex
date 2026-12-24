@@ -1,0 +1,424 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Classifying mixed moments of gcd quotients: Schulte's conjecture and the identity of Haukkanen and Wang},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Arithmetic functions; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Classifying mixed moments of gcd quotients\\
+\large Schulte's conjecture and the identity of Haukkanen and Wang}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{20 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a counting proof of Werner Schulte's two conjectures on gcd
+quotients (OEIS A350900, revision 2, 21 January 2022, COMMENTS and
+FORMULA), both consequences of Haukkanen and Wang's identity
+(1996, p.~335, equation (3.2)).
+The count gives the joint distribution of successive gcd quotients.
+Two mixed moments agree for every modulus exactly when their exponents,
+shifted by the numbers of remaining steps, form the same multiset.
+This criterion explains a family of identities recorded by Manyama.
+We prove the converse to Schulte's multiplicativity assertion and
+prove Eldar's two-term asymptotic (A373059) with remainder $O(x^{5/2})$.
+\end{abstract}
+
+\section{Successive quotients}
+Werner Schulte~\cite{schulte} posed two conjectures in A350900
+(revision 2, 21 January 2022, retained in revision 13).
+The second entry under COMMENTS reads
+\begin{quote}\small\raggedright
+``Conjecture: Let f be an arbitrary arithmetic function. Define for n > 0 the sequence a(f; n) = Sum\_\{i=1..n, k=1..n\} f(gcd(i,n)/gcd(gcd(i,k),n)); a(f; n) equals Dirichlet convolution of f(n)*A000010(n) and A057660(n); if f is multiplicative, then a(f; n) is multiplicative; row sums of this triangle use f(n) = n (see formula section).''
+\end{quote}
+The third entry under FORMULA reads
+\begin{quote}\small\raggedright
+``Conjecture: Row sums equal Dirichlet convolution of A002618 and A057660.''
+\end{quote}
+Here A000010 is Euler's totient $\varphi$, A002618 is $n\varphi(n)$
+and A057660 is $\sum_{d\mid n}d\varphi(d)$.
+
+Schulte weights the factor by which a gcd decreases when we introduce
+a second integer. Why does the sum of the squares of these factors equal
+the sum of the total factors $n/\gcd(i,k,n)$, as Manyama observed
+in A350156~\cite{quadratic}? We classify all such equalities
+by retaining each intermediate gcd. The count uses the classical
+Ces\`aro identity~\cite[p.~5, (22)]{toth} at a changing modulus.
+Bordell\`es~\cite[pp.~1--2, Lemma 1 and Proposition 2]{bordelles}
+treats separate gcds with a common fixed modulus.
+
+We write $(u*v)(n)=\sum_{d\mid n}u(d)v(n/d)$ for Dirichlet convolution.
+All divisors are positive and $\varphi(1)=1$.
+
+\begin{theorem}\label{chain}
+Let $n,r\ge1$ be integers. For $\mathbf x\in\{1,\ldots,n\}^r$ set
+$g_0=n$, $g_j=\gcd(g_{j-1},x_j)$ and $q_j=g_{j-1}/g_j$ for $1\le j\le r$.
+For positive integers $d_1,\ldots,d_r$ the number of such tuples with
+$q_j=d_j$ for every $j$ is zero unless $\prod_j d_j\mid n$, in which case it is
+\begin{equation}\label{joint}
+ \prod_{j=1}^r d_j^{r-j}\varphi(d_j).
+\end{equation}
+For nonnegative integer exponents $\mathbf a=(a_1,\ldots,a_r)$ set
+$w_j=a_j+r-j$. With $\mathbf1(d)=1$, $I_b(d)=d^b$ and
+$B_b(d)=d^b\varphi(d)$, the mixed moment satisfies
+\[
+ M_{\mathbf a}(n):=\sum_{\mathbf x}\prod_{j=1}^r q_j^{a_j}
+ =(\mathbf1*B_{w_1}*\cdots*B_{w_r})(n).
+\]
+For a second such vector $\mathbf c$ set $v_j=c_j+r-j$.
+Then $M_{\mathbf a}(n)=M_{\mathbf c}(n)$ for every $n\ge1$
+if and only if the multisets $\{w_1,\ldots,w_r\}$ and
+$\{v_1,\ldots,v_r\}$ coincide.
+\end{theorem}
+\begin{proof}
+Divisibility follows from $\prod_j q_j=n/g_r$. Suppose it holds.
+Before step $j$ the prescribed previous quotients force
+$g_{j-1}=n/(d_1\cdots d_{j-1})$, divisible by $d_j$.
+In each complete block of $g_{j-1}$ residues we need exactly the
+multiples of $g_{j-1}/d_j$ whose multipliers are coprime to $d_j$.
+This gives $\varphi(d_j)$ choices per block and $d_1\cdots d_{j-1}$
+blocks. Multiplying gives~\eqref{joint}, including empty products.
+Weighting and summing gives the convolution, with $\mathbf1$
+accounting for $g_r$. This proves sufficiency by commutativity.
+At any prime $p$ at most one quotient can differ from $1$, so
+\[
+ M_{\mathbf a}(p)=1+(p-1)\sum_{j=1}^r p^{w_j}.
+\]
+Equality at all primes forces equality of the polynomials
+$\sum_j X^{w_j}$, since a nonzero polynomial has finitely many roots.
+Their coefficients count the multiplicities in question.
+\end{proof}
+
+\section{Schulte's two conjectures}
+A function is multiplicative if it takes value $1$ at $1$ and respects
+products of coprime positive integers.
+
+\begin{corollary}\label{sch}
+For $n\ge1$ and $1\le i,k\le n$ put $Q_n(i,k)=\gcd(i,n)/\gcd(i,k,n)$.
+Let $H(m)=\sum_{e\mid m}e\varphi(e)$.
+For each positive integer $d$, the number of pairs with $Q_n(i,k)=d$
+is $\varphi(d)H(n/d)$ for $d\mid n$ and zero otherwise.
+For any complex function $f$ on the positive integers put
+$A_f(n)=\sum_{i,k=1}^n f(Q_n(i,k))$. With $f\varphi$ denoting
+pointwise multiplication,
+\begin{equation}\label{main}
+ A_f=(f\varphi)*H,\qquad A_f\text{ is multiplicative }\iff f\text{ is multiplicative}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Sum~\eqref{joint} for $r=2$, $d_2=d$, over $d_1\mid n/d$.
+Weighting by $f(d)$ gives the convolution. With $B=B_1$ we have
+$H=B*\mathbf1$. Taking $r=1$ in~\eqref{joint} identifies $H(n)$
+with $\sum_{i=1}^n n/\gcd(i,n)$ (A057660~\cite{gould}).
+The Chinese remainder theorem gives multiplicativity of $\varphi$.
+Convolution preserves multiplicativity by splitting divisors of coprime
+products uniquely into divisors of the factors. This proves the forward
+implication from $f$ to $A_f$. Conversely $H(1)=1$ and its convolution
+inverse is multiplicative. Indeed one inverts the power series
+$\sum_{a\ge0}H(p^a)X^a$ at each prime and extends the resulting coefficients
+multiplicatively. The convolution is then $1$ at $1$ and zero elsewhere.
+Thus $f\varphi=A_f*H^{-1}$ is multiplicative, and division by the
+nonvanishing multiplicative function $\varphi$ finishes the proof.
+\end{proof}
+
+\paragraph{Relation to the earlier theorem.}
+Group the pairs by $m=n/\gcd(i,k,n)$ and divide both indices by $n/m$.
+The resulting pairs $(u,v)$ modulo $m$ satisfy $\gcd(u,v,m)=1$ and
+the quotient is $\gcd(u,m)$. Write $J_r(m)$ for the number of primitive
+$r$-tuples modulo $m$, those with common gcd with $m$ equal to $1$.
+Excluding simultaneous multiples of each prime gives
+$J_r(m)=m^r\prod_{p\mid m}(1-p^{-r})$.
+Haukkanen and Wang~\cite[p.~335, (3.2)]{hw} with ordinary convolution,
+$k=1$, two variables and polynomial $x_1$ have $\varphi(d)$ primitive
+zeros modulo $d$. With $\mu$ the M\"obius function their formula gives
+the contribution of this group as
+\[
+ J_2(m)\sum_{d\mid m}(f*\mu)(d)\frac{\varphi(d)}{J_2(d)}.
+\]
+For $t\mid m$ the coefficient of $f(t)$ is
+$J_2(m)\sum_{t\mid d\mid m}\mu(d/t)\varphi(d)/J_2(d)$.
+It factors over primes. For $p^a\Vert m$, $p^b\Vert t$ (allow $b=0$),
+put $c_0=1$, $c_j=p^{1-j}/(p+1)$ for $j>0$.
+The factor is $J_2(p^a)(c_b-\mathbf1_{b<a}c_{b+1})$,
+where the indicator is $1$ when $b<a$ and $0$ otherwise.
+Substitution gives $\varphi(p^b)p^{a-b}\varphi(p^{a-b})$
+including both endpoints. Summing $\varphi(t)B(m/t)$ over $t\mid m\mid n$
+recovers the convolution in~\eqref{main}. This specialization explains the earlier theorem's
+bearing on Schulte's conjecture.
+\section{Row sums and related formulas}
+\begin{corollary}\label{cor:rows}
+For $n\ge1$ let $B(n)=n\varphi(n)$ and $H(n)=\sum_{d\mid n}B(d)$.
+Define Schulte's triangle and its row sums by
+\[
+ T(n,k)=\sum_{i=1}^{n}\frac{\gcd(i,n)}{\gcd(\gcd(i,k),n)}
+ \quad(1\leq k\leq n),\qquad R(n)=\sum_{k=1}^{n}T(n,k).
+\]
+Then, with $\mathbf1(n)=1$,
+\begin{equation}\label{eq:rows}
+ R(n)=(B*H)(n)=(B*B*\mathbf1)(n).
+\end{equation}
+In particular $R$ is multiplicative. Also, for $1\leq k\leq n$,
+\begin{equation}\label{eq:triangle}
+ T(n,k)=\sum_{g\mid n}\varphi(n/g)\frac{g}{\gcd(g,k)}.
+\end{equation}
+Consequently $T(n,n)=n$, $T(n,1)=\sum_{g\mid n}g\varphi(n/g)$,
+and $T(n,k)=T(n,n-k)$ for $1\leq k<n$.
+\end{corollary}
+\begin{proof}
+Take $f(d)=d$ in Corollary~\ref{sch}.
+For~\eqref{eq:triangle}, group the $i$-sum by $g=\gcd(i,n)$.
+The endpoint $k=n$ also follows directly since every summand is $1$;
+for $k=1$ each summand in the divisor formula has denominator $1$.
+Finally $g\mid n$ implies $\gcd(g,n-k)=\gcd(g,k)$, giving the reflection.
+\end{proof}
+
+The row sums are OEIS A373059~\cite{manyama}; the first-column sum is
+OEIS A018804~\cite{wilson}. Manyama recorded the equivalent formula
+\begin{equation}\label{eq:manyama}
+ R(n)=\sum_{d\mid n}\varphi(n/d)(n/d)
+              \frac{\sigma_2(d^2)}{\sigma_1(d^2)},
+\end{equation}
+where $\sigma_j(m)=\sum_{e\mid m}e^j$.
+Indeed, for a prime $p$ and $a\geq0$,
+\begin{equation}\label{eq:hprime}
+ H(p^a)=1+(p-1)\sum_{j=1}^a p^{2j-1}
+       =\frac{p^{2a+1}+1}{p+1}
+       =\frac{\sigma_2(p^{2a})}{\sigma_1(p^{2a})}.
+\end{equation}
+The last equality is the quotient of two finite geometric sums.
+The ratio was recorded by Labos Elemer (2001) in A057660.
+Both sides are multiplicative in $n$, so
+$H(n)=\sigma_2(n^2)/\sigma_1(n^2)$; substituting this in
+\eqref{eq:rows} and replacing $d$ by $n/d$ proves~\eqref{eq:manyama}.
+
+Eldar's prime-power formula in A373059~\cite{manyama} is
+\begin{equation}\label{eq:eldar}
+ R(p^a)=\frac{p^{2a}((a+1)p^2+2p-a)+1}{(p+1)^2}\quad(a\geq0).
+\end{equation}
+Since $B(1)=1$ and $B(p^j)=(p-1)p^{2j-1}$ for $j\geq1$,
+the difference $(B*B)(p^a)$ from~\eqref{eq:rows} gives
+\[
+ R(p^a)-R(p^{a-1})
+ =2(p-1)p^{2a-1}+(a-1)(p-1)^2p^{2a-2}\quad(a\geq1).
+\]
+Subtracting consecutive expressions on the right of~\eqref{eq:eldar}
+gives this recurrence, and its value at $a=0$ is $1$.
+
+For completeness, Eldar's Dirichlet-series identity in A373059 also follows from
+\eqref{eq:rows}. With $\zeta(s)=\sum_{n\geq1}n^{-s}$, absolute
+convergence for $\Re(s)>3$ and
+$\varphi(n)=n\sum_{d\mid n}\mu(d)/d$ give
+\[
+ \sum_{n\geq1}\frac{B(n)}{n^s}=\frac{\zeta(s-2)}{\zeta(s-1)},
+ \qquad
+ \sum_{n\geq1}\frac{R(n)}{n^s}
+ =\frac{\zeta(s)\zeta(s-2)^2}{\zeta(s-1)^2}.
+\]
+Here $\mu$ is the M\"obius function. The convolution identity and
+$B(n)\leq n^2$ justify multiplying the absolutely convergent series.
+
+
+\subsection*{Summing the rows}
+We bound the error in Eldar's asymptotic in A373059~\cite{manyama}.
+
+\begin{proposition}\label{asym}
+Let $R(n)=\sum_{i,k=1}^n\gcd(i,n)/\gcd(i,k,n)$ for $n\ge1$. Put
+$L(s)=\zeta(s)/\zeta(s-1)^2$ for $\Re s>2$, and let $\gamma$ be Euler's constant.
+As $x\to\infty$,
+\begin{equation}\label{sum}
+ \sum_{n\le x}R(n)=\frac{x^3}{3}
+ \left[L(3)(\log x+2\gamma-1/3)+L'(3)\right]+O(x^{5/2}).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let $\tau=\mathbf1*\mathbf1$ and $\lambda=\mathbf1*(I_1\mu)*(I_1\mu)$.
+Then $R=\lambda*(I_2\tau)$ by $B=I_2*(I_1\mu)$.
+Counting $ab\le y$ on either side of the diagonal, with
+$u=\lfloor\sqrt y\rfloor$, gives
+\[
+ \sum_{m\le y}\tau(m)=2\sum_{a\le u}\lfloor y/a\rfloor-u^2
+ =y\log y+(2\gamma-1)y+O(\sqrt y).
+\]
+Here $\sum_{a\le u}1/a=\log u+\gamma+O(1/u)$ by integral comparison.
+Partial summation (multiply by $y^2$ and subtract the integral against
+$2t\,dt$) gives
+$\sum_{m\le y}m^2\tau(m)=y^3(\log y+2\gamma-1/3)/3+O(y^{5/2})$
+for $y\ge1$. Substitute $y=x/d$ and sum against $\lambda(d)$ for $d\le x$.
+The error is admissible since $\sum |\lambda(d)|d^{-5/2}\le
+\zeta(5/2)\zeta(3/2)^2$. Extending the combined main term to all
+$d$ costs the same order by $1+\log(d/x)\ll(d/x)^{1/2}$ for $d>x$.
+The absolutely convergent series of $\lambda$ is $L(s)$, so the logarithmic
+weight gives $L'(3)$. This proves~\eqref{sum}. In Eldar's notation,
+$L(3)/3=2\zeta(3)/(15\zeta(4))$ by the classical values of
+$\zeta(2)$ and $\zeta(4)$, and $L'/L$ at $3$ equals
+$\zeta'(3)/\zeta(3)-2\zeta'(2)/\zeta(2)$.
+\end{proof}
+
+\section{Powers of the total quotient}
+For any arithmetic function $f$,
+\begin{equation}\label{bala}
+ \sum_{\mathbf x} f(n/g_r)=\sum_{d\mid n}f(d)J_r(d).
+\end{equation}
+Indeed dividing all coordinates by $n/d$ identifies the fibre of $d$
+with the primitive tuples modulo $d$. This is the element-order count
+of T\'oth~\cite[p.~2, Theorem 2, (6)]{orders} for equal cyclic factors,
+and Bala's weighted identity~\cite[p.~4, Theorem 2]{bala}.
+It gives the A350156 comment for $r=2$, including multiplicativity
+when $f$ is multiplicative since $J_r$ is multiplicative.
+
+The first two equalities in~\eqref{swap} below also follow from
+Haukkanen and Wang~\cite[p.~336, (3.3)]{hw}. For integers $1\le b<r$, divide
+each tuple by $g_r$ and put $m=n/g_r$. On primitive tuples modulo $m$
+use ordinary convolution, $k=1$, $u=r$ and $F=\{x_1,\ldots,x_{r-b}\}$.
+The gcd in their identity is $g_{r-b}/g_r$. The first $r-b$ coordinates
+of a common zero modulo $d$ vanish, so the remaining $b$ coordinates give
+$J_b(d)$ primitive choices. Thus their sum of $r$th powers is
+$J_r(m)\sum_{d\mid m}J_b(d)=J_r(m)m^b$ by~\eqref{bala} with $f=1$.
+Summing over $m\mid n$ gives the claim. For $b=r$ the quotients agree
+term by term since $g_0=n$, and~\eqref{bala} applies directly.
+
+\begin{corollary}\label{powers}
+Let $n,r\ge1$ be integers and sum over $\mathbf x\in\{1,\ldots,n\}^r$.
+Put $g_0=n$, $g_j=\gcd(g_{j-1},x_j)$ for $1\le j\le r$,
+$J_r(d)=d^r\prod_{p\mid d,\ p\ {\rm prime}}(1-p^{-r})$,
+$I_b(d)=d^b$ and $\sigma_s(d)=\sum_{e\mid d}e^s$.
+Write $\mu$ for the M\"obius function.
+For integers $1\le b\le r$ define $S_{r,b}(n)=\sum_{\mathbf x}(n/g_r)^b$. Then
+\begin{equation}\label{swap}
+ S_{r,b}(n)=\sum_{\mathbf x}(g_{r-b}/g_r)^r
+ =\sum_{d\mid n}d^bJ_r(d)=((I_b\mu)*\sigma_{r+b})(n).
+\end{equation}
+\end{corollary}
+\begin{proof}
+The vector with all exponents equal to $b$ gives shifts $b,\ldots,b+r-1$ in
+reverse order. Placing $r$ on the last $b$ coordinates and zero on the
+others splits the same interval into $b,\ldots,r-1$ and $r,\ldots,r+b-1$.
+Apply Theorem~\ref{chain} and~\eqref{bala}. For the last equality,
+$J_r=I_r*\mu$ by inclusion-exclusion. Since $I_b$ is completely
+multiplicative, $I_b J_r=I_{r+b}*(I_b\mu)$. Convolving with
+$\mathbf1$ gives the stated divisor sum.
+\end{proof}
+
+For $b=1$ this proves Manyama's A372968 formulas~\cite{array}.
+For $r=2$ and $b=1$, it identifies the squared quotient sum $A_{I_2}(n)$
+with the reciprocal-gcd sum $S_{2,1}(n)$ in A350156~\cite{quadratic}.
+Also $S_{2,1}=I_3*\varphi^{-1}$ since $\varphi=I_1*\mu$ has convolution
+inverse $\mathbf1*(I_1\mu)$. Thus $S_{2,1}*\varphi=I_3$, as recorded
+in A350156~\cite{quadratic}. The formulas $I_3*\varphi^{-1}$ and
+$\sum_{d\mid n}dJ_2(d)$ are Poliszuk's two divisor sums in that entry.
+For $r=b+1$ the shifts in~\eqref{swap} range from $b$ to $2b$.
+The corresponding convolution equals
+\[
+ B_{2b}*K_b,\qquad
+ K_b(n)=\frac{\sigma_{2b}(n^2)}{\sigma_b(n^2)}.
+\]
+Indeed $K_b(p^a)=(p^{b(2a+1)}+1)/(p^b+1)$ by geometric summation,
+so its consecutive differences are $p^{2ab}(1-p^{-b})$ for $a\ge1$.
+Thus $K_b=\mathbf1*I_{2b}*(I_b\mu)$ by multiplicativity.
+Since $B_{2b}=I_{2b+1}*(I_{2b}\mu)$ the adjacent factors cancel,
+giving~\eqref{swap}. This yields Manyama's divisor formulas for
+$b=1,2,3$~\cite{quadratic,higher}.
+
+The following evaluations include Eldar's formulas in
+A350156, A372968, A372962 and A372964~\cite{quadratic,array,higher}.
+Put $h=r+b$. From~\eqref{swap}, for primes $p$,
+$a\ge0$ and $\Re s>h+1$,
+\[
+ S_{r,b}(p^a)=1+(1-p^{-r})\sum_{j=1}^a p^{hj},
+ \qquad \sum_{n\ge1}\frac{S_{r,b}(n)}{n^s}
+ =\frac{\zeta(s)\zeta(s-h)}{\zeta(s-b)}.
+\]
+The first follows by inserting $J_r(p^j)$ and the second by absolute
+convergence of the three factors. As $x\to\infty$,
+\[
+ \sum_{n\le x} S_{r,b}(n)=
+ \frac{\zeta(h+1)}{\zeta(r+1)}\frac{x^{h+1}}{h+1}
+ +O_{r,b}(x^h\log(2x)).
+\]
+Indeed convolve $I_h$ with $v=\mathbf1*(I_b\mu)$ and use
+$\sum_{j\le y}j^h=y^{h+1}/(h+1)+O_h(y^h)$ for $y\ge1$.
+The error uses $\sum_{d\le x}|v(d)|/d^h\le
+\zeta(h)\sum_{j\le x}j^{-r}\ll\log(2x)$, and dyadic subdivision
+above $x$ bounds the tail with denominator $d^{h+1}$ by
+$O(\log(2x)/x)$.
+
+\section{Verification and attribution}
+The main theorem of the
+\href{https://github.com/the-omega-institute/trureturing/blob/ee91729ca3001820436ed688351d62f7e219db99/D5/S3/ArithSums/SchulteArbitraryGcdQuotientConvolution.lean}{arbitrary-weight Lean source}
+states the convolution in~\eqref{main} for all complex weights on positive
+integers, preservation of multiplicativity, independence from a value assigned
+at zero, and the specialization to row sums. The main theorem of the
+\href{https://github.com/the-omega-institute/trureturing/blob/ee91729ca3001820436ed688351d62f7e219db99/D5/S3/ArithSums/SchulteGcdQuotientRowSumConvolution.lean}{row-sum Lean source}
+states~\eqref{eq:rows} as a natural-number identity.
+
+A later Lean proof in the
+\href{https://github.com/lefttosolve2/open-math-agents/blob/1bd98cce507b09d62f6cc7ec6e542af0c54aa9f1/proofs/oeis-a350900.lean}{open-math-agents repository} (28 November 2026)
+also gives the convolution, preservation of multiplicativity and row formula.
+The joint count, classification, converse, triangle identities, powers
+and analytic estimates have written proofs here. The accompanying
+verification script compares exact counts for pairs through $n=160$
+and chains of length at most four through $n=16$.
+
+\begin{thebibliography}{99}
+\bibitem{schulte}
+W.~Schulte, \emph{Triangle read by rows: T(n, k) = Sum\_\{i=1..n\} gcd(i,n) / gcd(gcd(i,k),n) for 1 <= k <= n.}
+OEIS \href{https://oeis.org/A350900}{A350900}, submitted 21 January 2022;
+revisions 2 and 13, the latter dated 24 May 2024, COMMENTS and FORMULA.
+\bibitem{toth}
+L.~T\'oth, \emph{A Survey of Gcd-Sum Functions},
+J. Integer Sequences \textbf{13} (2010), Article 10.8.1,
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL13/Toth/toth10.pdf}{formula (22)}.
+\bibitem{bordelles}
+O.~Bordell\`es, \emph{A Multidimensional Ces\'aro Type Identity and Applications},
+J. Integer Sequences \textbf{18} (2015), Article 15.3.7,
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL18/Bordelles/bord21.pdf}{Lemma 1 and Proposition 2}.
+\bibitem{gould}
+H.~Gould, \emph{a(n) = Sum\_\{k=1..n\} n/gcd(n,k).}
+OEIS \href{https://oeis.org/A057660}{A057660}, submitted 15 October 2000;
+FORMULA, 21 November 2001.
+\bibitem{manyama}
+S.~Manyama, with formulas by A.~Eldar,
+\emph{a(n) = Sum\_\{1 <= x\_1, x\_2 <= n\} gcd(x\_1, n)/gcd(x\_1, x\_2, n).}
+OEIS \href{https://oeis.org/A373059}{A373059}, 2024;
+revision 19, 27 May 2024, FORMULA.
+\bibitem{wilson}
+D.~W.~Wilson, \emph{Pillai's arithmetical function: Sum\_\{k=1..n\} gcd(k, n).}
+OEIS \href{https://oeis.org/A018804}{A018804}, NAME and FORMULA.
+\bibitem{quadratic}
+W.~Schulte, with formulas by S.~Manyama,
+\emph{Inverse Moebius transform of A000056.}
+OEIS \href{https://oeis.org/A350156}{A350156},
+revision 62, 12 November 2025; formulas dated 24--25 May 2024.
+\bibitem{hw} P.~Haukkanen and J.~Wang,
+\emph{A generalization of Menon's identity with respect to a set of polynomials},
+Portugaliae Math. \textbf{53} (1996),
+\href{https://emis.de/ft/52557}{331--337}.
+\bibitem{orders} L.~T\'oth, \emph{On the number of cyclic subgroups of a finite Abelian group},
+Bull. Math. Soc. Sci. Math. Roumanie \textbf{55} (2012), 423--428.
+\href{https://arxiv.org/pdf/1203.6201v2}{arXiv:1203.6201v2}.
+\bibitem{bala} P.~Bala,
+\href{https://oeis.org/A368743/a368743.pdf}{\emph{GCD sum theorems. Two Multivariable Ces\'aro Type Identities}},
+January 2024, \S3.
+\bibitem{array} S.~Manyama and A.~Eldar, OEIS
+\href{https://oeis.org/A372968}{A372968}, FORMULA, May 2024 and July 2026.
+\bibitem{higher} S.~Manyama and A.~Eldar, OEIS
+\href{https://oeis.org/A372962}{A372962} and
+\href{https://oeis.org/A372964}{A372964}, FORMULA, May 2024 and July 2026.
+\end{thebibliography}
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}

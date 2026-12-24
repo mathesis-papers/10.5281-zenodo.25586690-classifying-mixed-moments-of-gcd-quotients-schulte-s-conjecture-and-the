@@ -1,0 +1,35 @@
+{
+  "arithmetic": "Exact integers; complex weights represented by integer real and imaginary components.",
+  "chains_inclusive_ranges": {
+    "exponent_range": [
+      0,
+      4
+    ],
+    "exponent_vectors": 780,
+    "lengths": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "moduli": [
+      1,
+      16
+    ],
+    "tuples": 263976
+  },
+  "coprime_multiplicativity_equalities": 3105,
+  "moduli": {
+    "maximum": 160,
+    "minimum": 1
+  },
+  "oeis_row_sum_terms": 20,
+  "oeis_triangle_rows": 12,
+  "ordered_pairs": 1378160,
+  "prime_power_cases": 87,
+  "quadratic_double_sum_equalities": 160,
+  "quotient_multiplicity_equalities": 12880,
+  "scope": "Finite comparisons for the stated ranges; the all-positive-integer identities have written proofs in note.tex.",
+  "status": "pass",
+  "triangle_equalities": 12880
+}
