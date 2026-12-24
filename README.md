@@ -5,13 +5,15 @@
 We give a counting proof of Werner Schulte's two conjectures on gcd quotients (OEIS A350900, revision 2, 21 January 2022, COMMENTS and FORMULA), both consequences of Haukkanen and Wang's identity (1996, p. 335, equation (3.2)). The count gives the joint distribution of successive gcd quotients. Two mixed moments agree for every modulus exactly when their exponents, shifted by the numbers of remaining steps, form the same multiset. This criterion explains a family of identities recorded by Manyama. We prove the converse to Schulte's multiplicativity assertion and prove Eldar's two-term asymptotic (A373059) with remainder O(x^(5/2)).
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25586691](https://doi.org/10.5281/zenodo.25586691)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25586690](https://doi.org/10.5281/zenodo.25586690)
 - License: CC-BY-4.0
 - Version: 3
 - Mathesis record: [schulte-arbitrary-function-convolution](https://mathesis-omega-research.apps.chrono-ai.fun/papers/schulte-arbitrary-function-convolution?version=3)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Classifying mixed moments of gcd quotients: Schulte's conjecture and the identity of Haukkanen and Wang. Mathesis, version 3. https://mathesis-omega-research.apps.chrono-ai.fun/papers/schulte-arbitrary-function-convolution?version=3
+Haobo Ma, Wenlin Zhang (2026). Classifying mixed moments of gcd quotients: Schulte's conjecture and the identity of Haukkanen and Wang. Mathesis, version 3. https://doi.org/10.5281/zenodo.25586691
 
 ## Statement progress
 

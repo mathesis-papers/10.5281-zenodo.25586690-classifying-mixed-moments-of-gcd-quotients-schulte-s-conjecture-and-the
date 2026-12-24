@@ -19,10 +19,10 @@
   "generator_version": "0.1.0",
   "sha256": {
     "CHANGELOG.md": "6902f3a0f4ec88c2a98a242bcab98a42d467b2a39842d630d978f318094bbd21",
-    "CITATION.cff": "b6ed85baa80e295b564e9c9aea3375597e3b4e444898b1626a9e52cee9e7108d",
+    "CITATION.cff": "065f21804428b0eb624660d0514ca902a2ae892a15e998e63f337bcb6af7fc97",
     "CONTRIBUTING.md": "8ed3b77e4a766e844a7ee8fbcacf28b433ac5de67ea525d2d39fd0c434b31476",
     "LICENSES/CC-BY-4.0.txt": "58230517b7895aa219ff46a6ed63e67057a1582fb9ea054b16728a8c13525650",
-    "README.md": "96435ce80eb8db67f850d4127ffafd6b4164f7b0e9d92cc2c0c6c40340ea4b31",
+    "README.md": "6c667c02903464442a902de8c263c2ced311740770756cc2672e4109cffb0cc3",
     "formalization/nodes.json": "c9f5f9b618d63a487d40ed92342fdb2caf6daadeb144562e38b75fe4fad00004",
     "manuscript/schulte-arbitrary-function-convolution/README.md": "bdf471fd45ff4bc4ca37e3bbaf28e9c07ab547858af1e9695b5a9c32b52d9d17",
     "manuscript/schulte-arbitrary-function-convolution/SHA256SUMS": "f95bd18834c49e59c1f5f2448a68c0c20075c0612f2389266615917ab7243972",
@@ -30,9 +30,9 @@
     "manuscript/schulte-arbitrary-function-convolution/note.tex": "05f4b0552c4db06a18224e16e1a256aa1583e6b98ef6cb109d5bdfd3b13f38ee",
     "manuscript/schulte-arbitrary-function-convolution/verification.json": "676b58d169e8115e4eb4930114d3dcea00aa16f58e81cee770b381f8d63c2e72",
     "manuscript/schulte-arbitrary-function-convolution/verify.py": "777c54e03a5e83cf3792e3fda27ae5b85d1141a8a1f34d811800f25c23ef3c12",
-    "paper.json": "0a961fdc022e4a211271cae0fd35cf828c1c1b614dd5087fe14462597b4bb2bc",
+    "paper.json": "79ae7e7825d632f8fdf5e3e485bd7d1730c2e2b1aada8e18dfcb20e51cc84e06",
     "paper.pdf": "0a1823669a8198de225258a1c5ff5e9821a2cb7adde9ade8929171932295ad1b",
     "source.archive": "89f78c3be64e7ea219ee2722e7ad912ebd8a845fc9c2fd7868b9f631f704f44f"
   },
-  "snapshot_identity": "96441f834ad19eb83e72866bb53b0d2a0cb27c045f07f9b7026e8f3e574a678b"
+  "snapshot_identity": "3cba4b8f408d43e0daa332d037d0b37cbd722b526dc843363b388e1ad612fb04"
 }
